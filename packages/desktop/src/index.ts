@@ -291,6 +291,8 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       webviewTag: true, // 启用 webview 标签用于 HTML 预览 / Enable webview tag for HTML preview
+      contextIsolation: true,
+      nodeIntegration: false,
     },
   });
   console.log(`[AionUi] Main window created (id=${mainWindow.id})`);
