@@ -8,8 +8,8 @@ import type { Theme } from '@/common/theme/types';
 import { configService } from '@/common/config/configService';
 import { ipcBridge } from '@/common';
 import { resolveActiveTheme } from '@/common/theme/resolveTheme';
-import { BUILTIN_THEMES } from '@renderer/theme/builtinThemes';
 import { processCustomCss } from './customCssProcessor';
+import { loadSelectableThemes } from './extensionThemes';
 import { getSystemPrefersDark } from './systemAppearance';
 
 const TOKENS_STYLE_ID = 'theme-tokens';
@@ -55,7 +55,8 @@ export function applyTheme(theme: Theme, root: Document = document): void {
 /** Resolve `activeId` locally, apply, persist, and publish to Electron for cross-window broadcast. */
 export async function setActiveTheme(activeId: string): Promise<Theme> {
   const userThemes = (configService.get('theme.userThemes') as Theme[] | undefined) ?? [];
-  const resolved = resolveActiveTheme(activeId, [...BUILTIN_THEMES, ...userThemes], getSystemPrefersDark());
+  const themes = await loadSelectableThemes(userThemes);
+  const resolved = resolveActiveTheme(activeId, themes, getSystemPrefersDark());
   applyTheme(resolved);
   await configService.set('theme.activeId', activeId);
   await publishThemeToElectron(resolved);

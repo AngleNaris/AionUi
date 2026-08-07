@@ -11,6 +11,7 @@ import { applyTheme, seedElectronTheme, setActiveTheme } from '@/renderer/utils/
 import { getSystemPrefersDark } from '@/renderer/utils/theme/systemAppearance';
 import { startSystemThemeWatcher } from '@/renderer/utils/theme/systemThemeWatcher';
 import { BUILTIN_THEMES } from '@renderer/theme/builtinThemes';
+import { loadSelectableThemes } from '@/renderer/utils/theme/extensionThemes';
 import { LIGHT_THEME_ID } from '@/common/theme/constants';
 import type { Theme } from '@/common/theme/types';
 import { useCallback, useEffect, useState } from 'react';
@@ -34,7 +35,8 @@ async function initActiveTheme(): Promise<Theme> {
     await configService.whenReady();
     const activeId = getPersistedActiveId();
     const userThemes = (configService.get('theme.userThemes') as Theme[]) ?? [];
-    const resolved = resolveActiveTheme(activeId, [...BUILTIN_THEMES, ...userThemes], getSystemPrefersDark());
+    const themes = await loadSelectableThemes(userThemes);
+    const resolved = resolveActiveTheme(activeId, themes, getSystemPrefersDark());
     applyTheme(resolved);
     cacheAppearance(resolved);
     // Seed the main-process relay so other surfaces (markdown shadow DOM, pet windows) can pull it.

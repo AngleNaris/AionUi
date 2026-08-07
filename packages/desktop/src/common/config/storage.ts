@@ -5,7 +5,7 @@
  */
 
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
-import type { Theme } from '@/common/theme/types';
+import type { Theme, ThemeAppearance } from '@/common/theme/types';
 import { buildStorage } from '@/common/platform/storage';
 
 // 系统配置存储
@@ -654,6 +654,8 @@ export interface ICssTheme {
   name: string; // 主题名称 / Theme name
   cover?: string; // 封面图片 base64 或 URL / Cover image base64 or URL
   css: string; // CSS 样式代码 / CSS style code
+  /** Extension API compatibility: older AionCore versions omit this field. */
+  appearance?: ThemeAppearance;
   is_preset?: boolean; // 是否为预设主题 / Whether it's a preset theme
   created_at: number; // 创建时间 / Creation time
   updated_at: number; // 更新时间 / Update time

@@ -2,12 +2,14 @@
   {
     "id": "ocean-breeze",
     "name": "Ocean Breeze",
+    "appearance": "light",
     "file": "themes/ocean-breeze.css",
     "cover": "assets/ocean-breeze-cover.svg"
   },
   {
     "id": "sunset-glow",
     "name": "Sunset Glow",
+    "appearance": "light",
     "file": "themes/sunset-glow.css",
     "cover": "assets/sunset-glow-cover.svg"
   }

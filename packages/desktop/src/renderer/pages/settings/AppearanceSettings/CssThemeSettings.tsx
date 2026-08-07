@@ -6,7 +6,6 @@
 
 import { configService } from '@/common/config/configService';
 import type { Theme } from '@/common/theme/types';
-import { ipcBridge } from '@/common';
 import { uuid } from '@/common/utils';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext.tsx';
 import { Button, Message, Modal } from '@arco-design/web-react';
@@ -14,9 +13,9 @@ import { EditTwo, CheckOne } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CssThemeModal from './CssThemeModal.tsx';
-import { BUILTIN_THEMES, DEFAULT_THEME_ID } from './presets.ts';
+import { DEFAULT_THEME_ID } from './presets.ts';
 import { BACKGROUND_BLOCK_START, injectBackgroundCssBlock } from './backgroundUtils.ts';
-import { resolveExtensionAssetUrl } from '@renderer/utils/platform.ts';
+import { loadSelectableThemes } from '@renderer/utils/theme/extensionThemes.ts';
 import { LIGHT_THEME_ID, SYSTEM_THEME_ID } from '@/common/theme/constants';
 
 interface ThemePreviewPalette {
@@ -282,36 +281,7 @@ const CssThemeSettings: React.FC = () => {
         // Apply background CSS to user themes that have cover images
         const normalizedUserThemes = userThemes.map((theme) => ensureBackgroundCss(theme));
 
-        // 加载扩展主题 / Load extension-contributed themes
-        let extensionThemes: Theme[] = [];
-        try {
-          const loadedExtensionThemes = await ipcBridge.extensions.getThemes.invoke();
-          // Map extension themes to Theme shape (css-only, builtin: true, appearance inferred as 'light')
-          extensionThemes = loadedExtensionThemes.map((theme) => ({
-            id: theme.id,
-            name: theme.name,
-            cover: resolveExtensionAssetUrl(theme.cover),
-            css: theme.css,
-            appearance: 'light' as const,
-            builtin: true,
-            created_at: theme.created_at ?? 0,
-            updated_at: theme.updated_at ?? 0,
-          }));
-        } catch {
-          // Extensions not available (e.g., WebUI mode or not initialized yet)
-        }
-
-        // 合并主题，按 ID 去重（先出现的优先）
-        // Merge builtin, extension, and user themes; deduplicate by ID (first occurrence wins)
-        const seenIds = new Set<string>();
-        const allThemes: Theme[] = [];
-        for (const theme of [...BUILTIN_THEMES, ...extensionThemes, ...normalizedUserThemes]) {
-          if (!theme?.id || seenIds.has(theme.id)) continue;
-          seenIds.add(theme.id);
-          allThemes.push(theme);
-        }
-
-        setThemes(allThemes);
+        setThemes(await loadSelectableThemes(normalizedUserThemes));
       } catch (error) {
         console.error('Failed to load CSS themes:', error);
       }
