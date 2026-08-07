@@ -70,7 +70,8 @@ const reduceNotificationState = (
   event: UpdateNotificationEvent
 ): UpdateNotificationState => updateNotificationReducer(current, event).state;
 
-const RELEASES_PAGE_URL = 'https://github.com/iOfficeAI/AionUi/releases';
+// UNIONUI CUSTOMIZATION: update links must target the fork.
+const RELEASES_PAGE_URL = 'https://github.com/AngleNaris/UnionUI/releases';
 
 const getVersionLabelFromState = (state: UpdateNotificationState): string =>
   state.updateInfo?.version || state.autoUpdateInfo?.version || '';

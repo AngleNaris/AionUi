@@ -23,7 +23,9 @@ export function setAppConfig(config: { name: string; version: string; protocolVe
  * Gets the application client name from the app config if available
  */
 export const getConfiguredAppClientName = (): string => {
-  return appConfig?.name || 'AionUi';
+  // UNIONUI CUSTOMIZATION: keep protocol/client metadata branded consistently
+  // even when the main process has not initialized appConfig yet.
+  return appConfig?.name || 'UnionUI';
 };
 
 /**

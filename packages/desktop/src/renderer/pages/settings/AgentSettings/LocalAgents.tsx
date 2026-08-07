@@ -32,7 +32,8 @@ import {
   type AgentAvailabilityFilter,
 } from './agentFilters';
 
-const LOCAL_AGENT_SETUP_GUIDE_URL = 'https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup';
+// UNIONUI CUSTOMIZATION: link local-agent setup to the fork's documentation.
+const LOCAL_AGENT_SETUP_GUIDE_URL = 'https://github.com/AngleNaris/UnionUI/wiki/ACP-Setup';
 
 const LocalAgents: React.FC = () => {
   const { t, i18n } = useTranslation();

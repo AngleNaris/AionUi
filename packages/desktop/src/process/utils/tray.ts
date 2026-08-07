@@ -262,7 +262,8 @@ export const createOrUpdateTray = (): void => {
   try {
     const icon = getTrayIcon();
     tray = new Tray(icon);
-    tray.setToolTip('AionUi');
+    // UNIONUI CUSTOMIZATION: system tray tooltip is visible product copy.
+    tray.setToolTip('UnionUI');
     void buildTrayContextMenu().then((menu) => tray?.setContextMenu(menu));
 
     // Double-click: always show/focus (Windows/Linux; macOS rarely fires this).

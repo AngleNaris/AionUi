@@ -12,10 +12,10 @@
     "clearWorkspace": "Retirer le dossier",
     "openFolder": "Ouvrir un dossier",
     "none": "Aucun",
-    "quickActionsTitle": "Que peut faire AionUi ?",
+    "quickActionsTitle": "Que peut faire UnionUI ?",
     "quickActionFeedback": "Des retours ou suggestions ?",
     "quickActionStar": "Vous aimez ? Donnez-nous une étoile !",
-    "skillsMarket": "Marché de compétences AionUi",
+    "skillsMarket": "Marché de compétences UnionUI",
     "skillsMarketDesc": "Recherchez et activez des compétences communautaires à la demande. Configurez une fois, disponible pour tous les agents.",
     "skillsMarketDetails": "Voir plus >>"
   },
@@ -306,7 +306,7 @@
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
         "title": "Échec de la lecture de la réponse de l'assistant de l'équipe",
-        "body": "AionUi n'a pas pu lire la réponse de l'assistant de l'équipe locale. Réessayez une fois et si cela continue, redémarrez l'application."
+        "body": "UnionUI n'a pas pu lire la réponse de l'assistant de l'équipe locale. Réessayez une fois et si cela continue, redémarrez l'application."
       },
       "MCP_TOOL_REMOTE_ERROR": {
         "title": "L'assistant de l'équipe locale a rejeté la demande",
@@ -314,11 +314,11 @@
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
         "title": "L'assistant de l'équipe a renvoyé une réponse inattendue",
-        "body": "AionUi a reçu une réponse inattendue de la part de l'assistant de l'équipe locale. Réessayez une fois et signalez-le si le problème persiste."
+        "body": "UnionUI a reçu une réponse inattendue de la part de l'assistant de l'équipe locale. Réessayez une fois et signalez-le si le problème persiste."
       },
       "MCP_TCP_READ_FAILED": {
         "title": "Échec de la lecture de l'assistant de l'équipe locale",
-        "body": "AionUi n'a pas pu lire la réponse TCP de l'assistant de l'équipe locale. Réessayez une fois et redémarrez l'application si elle continue d'échouer."
+        "body": "UnionUI n'a pas pu lire la réponse TCP de l'assistant de l'équipe locale. Réessayez une fois et redémarrez l'application si elle continue d'échouer."
       },
       "TEAM_SERVICE_UNAVAILABLE": {
         "title": "Le service d'équipe n'est pas encore prêt",
@@ -656,7 +656,7 @@
         "conflicted": "!",
         "unknown": "?"
       },
-      "conflictedHint": "Résolvez d'abord ce conflit en dehors d'AionUi",
+      "conflictedHint": "Résolvez d'abord ce conflit en dehors d'UnionUI",
       "opaqueHint": "Cet état provient d'un backend plus récent — affiché en lecture seule",
       "degraded": "L'actualisation est ralentie car l'index git ne peut pas être écrit",
       "truncated": "Trop de modifications — seule la première partie est affichée",
@@ -675,7 +675,7 @@
         "discard": "Abandonner les modifications",
         "stageAll": "Tout indexer",
         "unstageAll": "Tout désindexer",
-        "blockedHint": "Résolvez le conflit en dehors d'AionUi avant d'indexer ou d'abandonner",
+        "blockedHint": "Résolvez le conflit en dehors d'UnionUI avant d'indexer ou d'abandonner",
         "confirmDiscardTitle": "Abandonner les modifications ?",
         "confirmDiscardTracked": "Les modifications de {{count}} fichiers seront perdues. Cette action est irréversible.",
         "confirmDiscardUntracked": "{{count}} nouveaux fichiers seront déplacés vers la corbeille.",

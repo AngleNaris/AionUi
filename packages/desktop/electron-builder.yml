@@ -1,10 +1,10 @@
 appId: com.aionui.app
-productName: AionUi
-executableName: AionUi
-copyright: Copyright © 2024 AionUi
+productName: UnionUI
+executableName: UnionUI
+copyright: Copyright © 2024 UnionUI contributors
 
 protocols:
-  - name: AionUi Protocol
+  - name: UnionUI Protocol
     schemes:
       - aionui
 
@@ -175,7 +175,7 @@ linux:
   description: ${description}
   desktop:
     entry:
-      Name: AionUi
+      Name: UnionUI
       Comment: ${description}
       Icon: AionUi
       Categories: Office;Utility;
@@ -218,7 +218,8 @@ electronDownload:
 
 publish:
   provider: github
-  owner: iOfficeAI
-  repo: AionUi
+  owner: AngleNaris
+  # UNIONUI CUSTOMIZATION: publish updates from the renamed UnionUI fork.
+  repo: UnionUI
   publishAutoUpdate: true
   releaseType: release

@@ -144,7 +144,8 @@ const Layout: React.FC<{
     return () => setGlobalNavigate(null);
   }, [navigate]);
   const { t } = useTranslation();
-  // The "AionUi" wordmark acts as Home / Back-to-Chat, but only from settings routes.
+  // UNIONUI CUSTOMIZATION: the wordmark acts as Home / Back-to-Chat, but only
+  // from settings routes.
   // In non-settings routes the user is already "home", so it is a no-op (and not actionable).
   const isSettingsRoute = location.pathname.startsWith('/settings');
   // Only wired to the wordmark in the isSettingsRoute branch below, so the
@@ -474,11 +475,11 @@ const Layout: React.FC<{
                         }
                       }}
                     >
-                      AionUi
+                      UnionUI
                     </div>
                   </Tooltip>
                 ) : (
-                  <div className='text-16px text-t-primary collapsed-hidden font-semibold'>AionUi</div>
+                  <div className='text-16px text-t-primary collapsed-hidden font-semibold'>UnionUI</div>
                 )}
                 {isMobile && !collapsed && (
                   <button
