@@ -44,6 +44,7 @@
 - 不修改 AionCore 仓库；该目录可能有用户自己的脏改动。
 - 不改 `aionui` 存储键、数据目录、协议 scheme、App ID 和内部包名，避免已有数据和深链失效。
 - 不把 Apache-2.0 许可证和上游版权/归属头替换成 UnionUI 独占声明。
+- `packages/desktop/src/process/services/updateFeed.ts` 和 `packages/desktop/src/process/bridge/updateBridge.ts` 仍保留上游 CDN / release-note 默认值；这不是账号登录链路，但在发布独立的 UnionUI 更新服务前必须单独切换或关闭。
 
 ## 品牌替换范围
 
