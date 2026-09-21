@@ -85,6 +85,17 @@ export const resolveExtensionAssetUrl = (url: string | undefined): string | unde
 export const openExternalUrl = async (url: string): Promise<void> => {
   if (!url) return;
 
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:' && parsed.protocol !== 'mailto:') {
+      console.warn(`[openExternalUrl] Blocked URL with disallowed protocol: ${parsed.protocol}`);
+      return;
+    }
+  } catch {
+    console.warn('[openExternalUrl] Blocked malformed URL');
+    return;
+  }
+
   if (isElectronDesktop()) {
     const { ipcBridge } = await import('@/common');
     await ipcBridge.shell.openExternal.invoke(url);
